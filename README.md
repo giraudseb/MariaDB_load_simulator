@@ -43,6 +43,16 @@ swift build
 swift run LoadSimulator
 ```
 
+## Packaged app
+
+`scripts/build-app.sh [version]` builds a release binary, assembles `dist/LoadSimulator.app` (with an `AppIcon.icns` made from the official MariaDB vertical logo, unmodified, centered on a white tile), signs it ad hoc and writes `dist/LoadSimulator.app.zip`. The zip is also committed in `dist/` and attached to GitHub releases.
+
+The app is not notarized. On another Mac, macOS Gatekeeper will warn the first time: right-click the app and choose Open, or run:
+
+```bash
+xattr -dr com.apple.quarantine LoadSimulator.app
+```
+
 ## Usage
 
 1. Open the Connection window (shown at launch).
@@ -76,6 +86,11 @@ Sources/LoadSimulator/
   CorrelationView.swift    data origin correlation window
   LogoView.swift           logo display
   Resources/Logos/         official MariaDB SVG logos
+scripts/
+  build-app.sh             builds the .app bundle and zip
+  make-icon.swift          renders the app icon from the official logo
+Assets/Logos/              official MariaDB logos (unmodified)
+dist/LoadSimulator.app.zip packaged app
 ```
 
 ## Notes
